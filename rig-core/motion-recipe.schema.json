@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MotionRecipe v1",
+  "description": "Rust also checks hierarchy, bind matrices, hash, timing, joint ownership, reachability and numeric limits.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "fps": { "type": "integer", "minimum": 1, "maximum": 240 },
+    "bones": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/bone" }
+    },
+    "expected_rest_hash": {
+      "type": [ "string", "null" ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "clips": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "type": "string", "pattern": "\\S" },
+      "additionalProperties": { "$ref": "#/$defs/clip" }
+    }
+  },
+  "required": [ "version", "fps", "bones", "clips" ],
+  "$defs": {
+    "axis": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number" },
+      "not": { "const": [ 0, 0, 0 ] }
+    },
+    "limits": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "number", "minimum": -180, "maximum": 180 }
+    },
+    "bone": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "string", "pattern": "\\S" },
+        { "type": "integer", "minimum": 0 },
+        {
+          "type": "array",
+          "minItems": 12,
+          "maxItems": 12,
+          "items": { "type": "number" }
+        }
+      ],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "leg": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "upper": { "type": "string", "pattern": "\\S" },
+        "lower": { "type": "string", "pattern": "\\S" },
+        "foot": { "type": "string", "pattern": "\\S" },
+        "hock": {
+          "anyOf": [
+            { "type": "string", "pattern": "\\S" },
+            { "type": "null" }
+          ]
+        },
+        "pole": {
+          "anyOf": [
+            { "$ref": "#/$defs/axis" },
+            { "type": "null" }
+          ]
+        },
+        "max_degrees": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "type": "number", "minimum": 0, "maximum": 180 }
+            },
+            { "type": "null" }
+          ]
+        }
+      },
+      "required": [ "upper", "lower", "foot" ]
+    },
+    "core": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "solver": { "const": "core" },
+        "bone": { "type": "string", "pattern": "\\S" },
+        "axis": { "$ref": "#/$defs/axis" },
+        "amplitude": { "type": "number" },
+        "bias": { "type": "number" },
+        "cycles": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "phase": { "type": "number", "minimum": 0, "exclusiveMaximum": 1 }
+      },
+      "required": [ "solver", "bone", "axis", "amplitude" ]
+    },
+    "stride": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "solver": { "const": "stride" },
+        "leg": { "$ref": "#/$defs/leg" },
+        "axis": { "$ref": "#/$defs/axis" },
+        "stride": { "type": "number", "minimum": 0 },
+        "lift": { "type": "number", "minimum": 0 },
+        "duty": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+        "cycles": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "phase": { "type": "number", "minimum": 0, "exclusiveMaximum": 1 }
+      },
+      "required": [ "solver", "leg", "stride", "lift", "duty", "phase" ]
+    },
+    "wave": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "solver": { "const": "wave" },
+        "chain": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "\\S" },
+          "uniqueItems": true
+        },
+        "axis": { "$ref": "#/$defs/axis" },
+        "amplitude_deg": { "type": "number" },
+        "lag": { "type": "number", "minimum": 0, "maximum": 1 },
+        "limits_deg": { "$ref": "#/$defs/limits" },
+        "cycles": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "phase": { "type": "number", "minimum": 0, "exclusiveMaximum": 1 }
+      },
+      "required": [ "solver", "chain", "axis", "amplitude_deg", "lag", "limits_deg" ]
+    },
+    "hinge": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "solver": { "const": "hinge" },
+        "bone": { "type": "string", "pattern": "\\S" },
+        "axis": { "$ref": "#/$defs/axis" },
+        "amplitude_deg": { "type": "number" },
+        "bias_deg": { "type": "number" },
+        "shape": { "enum": [ "sine", "snap" ] },
+        "limits_deg": { "$ref": "#/$defs/limits" },
+        "cycles": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "phase": { "type": "number", "minimum": 0, "exclusiveMaximum": 1 }
+      },
+      "required": [ "solver", "bone", "axis", "amplitude_deg", "limits_deg" ]
+    },
+    "key_list": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "frame": { "type": "integer", "minimum": 0, "maximum": 16384 },
+          "rot": { "$ref": "#/$defs/vector" },
+          "move": { "$ref": "#/$defs/vector" },
+          "ease": { "enum": [ "smooth", "linear", "in", "out", "hold" ] }
+        },
+        "required": [ "frame" ]
+      }
+    },
+    "vector": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number" }
+    },
+    "keys": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "solver": { "const": "keys" },
+        "bone": { "type": "string", "pattern": "\\S" },
+        "keys": { "$ref": "#/$defs/key_list" }
+      },
+      "required": [ "solver", "bone", "keys" ]
+    },
+    "reach": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "solver": { "const": "reach" },
+        "leg": { "$ref": "#/$defs/leg" },
+        "keys": { "$ref": "#/$defs/key_list" }
+      },
+      "required": [ "solver", "leg", "keys" ]
+    },
+    "clip": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "frames": { "type": "integer", "minimum": 4, "maximum": 16384 },
+        "loop": { "type": "boolean" },
+        "fallback_deg": { "type": [ "number", "null" ], "minimum": 0, "maximum": 3 },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "$ref": "#/$defs/core" },
+              { "$ref": "#/$defs/stride" },
+              { "$ref": "#/$defs/wave" },
+              { "$ref": "#/$defs/hinge" },
+              { "$ref": "#/$defs/keys" },
+              { "$ref": "#/$defs/reach" }
+            ]
+          }
+        }
+      },
+      "required": [ "frames", "blocks" ]
+    }
+  }
+}

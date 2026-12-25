@@ -1,0 +1,11 @@
+baked/
+sheets/
+videos/
+__pycache__/
+*.blend
+*.npz
+*.fbx
+rig_bones.json
+rig_meshes.json
+sheet.json
+recipe.json

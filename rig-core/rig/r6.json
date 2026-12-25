@@ -1,0 +1,14 @@
+{
+  "id": "R6",
+  "units": "studs",
+  "basis": "right_handed_y_up",
+  "joints": [
+    {"name":"HumanoidRootPart","binding":{"kind":"bone","rest":[0,0,0,1,0,0,0,1,0,0,0,1]}},
+    {"name":"Torso","parent":0,"binding":{"kind":"motor6d","c0":[0,0,0,-1,0,0,0,0,1,0,1,0],"c1":[0,0,0,-1,0,0,0,0,1,0,1,0]}},
+    {"name":"Head","parent":1,"binding":{"kind":"motor6d","c0":[0,1,0,-1,0,0,0,0,1,0,1,0],"c1":[0,-0.5,0,-1,0,0,0,0,1,0,1,0]}},
+    {"name":"Left Arm","parent":1,"binding":{"kind":"motor6d","c0":[-1,0.5,0,0,0,-1,0,1,0,1,0,0],"c1":[0.5,0.5,0,0,0,-1,0,1,0,1,0,0]}},
+    {"name":"Right Arm","parent":1,"binding":{"kind":"motor6d","c0":[1,0.5,0,0,0,1,0,1,0,-1,0,0],"c1":[-0.5,0.5,0,0,0,1,0,1,0,-1,0,0]}},
+    {"name":"Left Leg","parent":1,"binding":{"kind":"motor6d","c0":[-1,-1,0,0,0,-1,0,1,0,1,0,0],"c1":[-0.5,1,0,0,0,-1,0,1,0,1,0,0]}},
+    {"name":"Right Leg","parent":1,"binding":{"kind":"motor6d","c0":[1,-1,0,0,0,1,0,1,0,-1,0,0],"c1":[0.5,1,0,0,0,1,0,1,0,-1,0,0]}}
+  ]
+}

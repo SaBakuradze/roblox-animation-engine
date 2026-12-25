@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "template": "quadruped",
+  "body": "Trunk",
+  "walk_frames": 40,
+  "bones": [
+    ["Origin",0,[1,0,0,0,0,1,0,0,0,0,1,0]],
+    ["Trunk",1,[1,0,0,0,0,1,0,1.8,0,0,1,0]],
+    ["Muzzle",2,[1,0,0,0,0,1,0,2.15,0,0,1,1.75]],
+    ["ForeL_upper",2,[1,0,0,-0.38,0,1,0,1.68,0,0,1,0.95]],
+    ["ForeL_lower",4,[1,0,0,-0.38,0,1,0,0.87,0,0,1,0.58]],
+    ["ForeL_tip",5,[1,0,0,-0.38,0,1,0,0,0,0,1,0.95]],
+    ["ForeR_upper",2,[0,0,1,0.38,0,1,0,1.68,-1,0,0,0.95]],
+    ["ForeR_lower",7,[1,0,0,0.38,0,1,0,0.87,0,0,1,0.58]],
+    ["ForeR_tip",8,[1,0,0,0.38,0,1,0,0,0,0,1,0.95]],
+    ["RearL_upper",2,[1,0,0,-0.38,0,1,0,1.68,0,0,1,-0.95]],
+    ["RearL_lower",10,[1,0,0,-0.38,0,1,0,0.87,0,0,1,-0.58]],
+    ["RearL_tip",11,[1,0,0,-0.38,0,1,0,0,0,0,1,-0.95]],
+    ["RearR_upper",2,[0,0,1,0.38,0,1,0,1.68,-1,0,0,-0.95]],
+    ["RearR_lower",13,[1,0,0,0.38,0,1,0,0.87,0,0,1,-0.58]],
+    ["RearR_tip",14,[1,0,0,0.38,0,1,0,0,0,0,1,-0.95]]
+  ],
+  "legs": [
+    {"upper":"ForeL_upper","lower":"ForeL_lower","foot":"ForeL_tip"},
+    {"upper":"ForeR_upper","lower":"ForeR_lower","foot":"ForeR_tip"},
+    {"upper":"RearL_upper","lower":"RearL_lower","foot":"RearL_tip"},
+    {"upper":"RearR_upper","lower":"RearR_lower","foot":"RearR_tip"}
+  ]
+}

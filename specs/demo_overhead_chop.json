@@ -1,0 +1,17 @@
+{
+  "name": "demo_overhead_chop",
+  "_status": "pipeline test only; user verdict 2026-11-30: drop, never use as a base",
+  "length": 1.2,
+  "keys": [
+    {"t": 0.0, "note": "rest"},
+    {"t": 0.2, "right_hand": [1.9, 0.4, -0.2], "right_elbow_pole": [0.4, 0, -1], "left_hand": [-1.6, -0.75, 0.2], "note": "arm swings out to the side on the way up"},
+    {"t": 0.4, "right_hand": [1.6, 1.5, -0.5], "right_elbow_pole": [1, -0.3, -0.6], "left_hand": [-1.55, -0.75, 0.45],
+     "chest": [-8, 25, 0], "hips": [0, -0.2, 0], "note": "wind-up: hand cocked back beside the shoulder"},
+    {"t": 0.5, "right_hand": [1.8, 0.9, 0.8], "right_elbow_pole": [1, -0.5, -0.3], "note": "swing arcs outside the body"},
+    {"t": 0.6, "ease": "out", "right_hand": [1.0, -0.4, 1.8], "right_elbow_pole": [0.6, -1, 0], "left_hand": [-1.6, -1.0, 0.1],
+     "chest": [18, -15, 0], "hips": [0, -0.45, 0], "note": "chop: arm nearly extended at impact"},
+    {"t": 0.85, "right_hand": [1.6, -0.6, 0.9], "right_elbow_pole": [0.2, 0, -1], "note": "follow-through settles to the side, elbow back"},
+    {"t": 1.2, "right_hand": [1.47, -0.73, 0.0], "right_elbow_pole": [0, 0, -1], "left_hand": [-1.47, -0.73, 0.0],
+     "chest": [0, 0, 0], "hips": [0, 0, 0], "note": "recover to rest"}
+  ]
+}

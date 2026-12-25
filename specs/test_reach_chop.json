@@ -1,0 +1,10 @@
+{
+  "name": "test_reach_chop",
+  "length": 1.2,
+  "keys": [
+    {"t": 0.0, "note": "rest"},
+    {"t": 0.4, "right_hand": [1.0, 2.6, -0.2], "chest": [-10, 20, 0], "hips": [0, -0.2, 0], "note": "wind-up: hand high behind the head"},
+    {"t": 0.6, "ease": "out", "right_hand": [0.6, -0.3, 1.6], "chest": [20, -15, 0], "hips": [0, -0.5, 0], "note": "chop down in front"},
+    {"t": 1.2, "right_hand": [1.47, -0.73, 0.0], "chest": [0, 0, 0], "hips": [0, 0, 0], "note": "recover"}
+  ]
+}
